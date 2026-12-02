@@ -19,7 +19,8 @@ example.kex:3:25: [KEXET-0429]: Error, `or` needs a fallback of type String, but
   |                         ^^^^^^^^^^^^^^
 ```
 
-A block in place of the fallback is [KEXET-0433](../KEXET-0433/).
+A block can compute the fallback instead, `first.or { "nobody" }`. One that
+takes a parameter is [KEXET-0433](../KEXET-0433/).
 
 ## Fixing it
 
