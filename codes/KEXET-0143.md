@@ -26,11 +26,11 @@ example.kex:2:34: [KEXET-0143]: Error, `.try` can fail, and `double` returns Int
 
 ## Fixing it
 
-Let the function return an optional, and decide at the call what a failure
-means:
+Let the function return a Result that can hold the parse's failure, and
+decide at the call what a failure means:
 
 ```kex
-let double(text: String) -> Integer? do
+let double(text: String) -> Integer or! NumberParseError<Integer> do
   let n = Integer.parse(text).try
   n * 2
 end

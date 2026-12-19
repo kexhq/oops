@@ -25,12 +25,12 @@ example.kex:2:29: [KEXET-0141]: Error, `.try` can fail, and `firstPort` declares
 ## Fixing it
 
 Declare the result as `Integer?`, and turn the parse's Result into an
-Optional with `.ok`, so both `.try`s fail the same way:
+Optional with `.to(Optional)`, so both `.try`s fail the same way:
 
 ```kex
 let firstPort(lines: [String]) -> Integer? do
   let line = lines.first.try
-  Integer.parse(line).ok.try
+  Integer.parse(line).to(Optional).try
 end
 ```
 

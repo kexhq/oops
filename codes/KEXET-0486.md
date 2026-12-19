@@ -18,9 +18,9 @@ end
 ```
 example.kex:5:16: [KEXET-0486]: Error, ambiguous overload for `describe`; candidates:
 
-describe : Integer | String -> String
+describe : (Integer | String) -> String
 
-describe : Integer | Bool -> String
+describe : (Integer | Bool) -> String
   |
 5 |   IO.printLine(describe(1))
   |                ^^^^^^^^^^^
