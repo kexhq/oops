@@ -46,7 +46,7 @@ module Oops.Registry do
   # @return [Result<Registry, String>] the registry, or why it could not be read
   fromCompiler : String -> Result<Registry, String>
   foul fromCompiler(kex) do
-    let ran = Process.run(kex, ["--explain", "all", "--json"]).try
+    let ran = System.run(kex, ["--explain", "all", "--json"]).try
     if ran.exitCode != 0
       return Error("`${kex} --explain all --json` exited ${ran.exitCode}: ${ran.stderr.trim}")
     end
