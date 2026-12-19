@@ -22,10 +22,10 @@ example.kex:1:20: [KEXET-0110]: Error, `Result` takes 2 type arguments, but 1 is
 ## Fixing it
 
 Name the error type too. For a port read with `Integer.parse`, that is
-`ParseError`:
+`NumberParseError<Integer>`:
 
 ```kex
-let describe(port: Result<Integer, ParseError>) -> String = "port"
+let describe(port: Result<Integer, NumberParseError<Integer>>) -> String = "port"
 ```
 
 If the error does not matter, `Integer?` may be the better type.

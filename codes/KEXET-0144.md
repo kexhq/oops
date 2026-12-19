@@ -25,12 +25,14 @@ Let `parse` return a Result, so the failure has somewhere to go:
 
 ```kex
 let cents(prices: [String]) do
-  let parse(price: String) -> Integer or! ParseError = Integer.parse(price).try * 100
+  let parse(price: String) -> Integer or! NumberParseError<Integer> do
+    Integer.parse(price).try * 100
+  end
   prices.map(parse)
 end
 ```
 
-`cents(["3", "x"])` then gives `[Ok(300), Error(...)]`. If a bad price should
+`cents(["3", "x"])` then gives `[Ok(300), Error(NoDigits(0))]`. If a bad price should
 count as zero instead, drop the `.try` and give a fallback:
 
 ```kex

@@ -2,46 +2,65 @@
 title: KEXET-0402
 ---
 
-`post` returns `Void`, which makes it a cast. A cast is sent without waiting,
-so there is no caller to reply to, and `from` does not exist inside it.
+`next` answers at once when a message is waiting, and otherwise keeps the
+sender to answer later. Older Kex called that waiting sender `from`. The
+name is `sender` now, so `from` is not defined.
 
 ```kex
 record Inbox do
-  messages : [String] = []
+  messages : [String]         = []
+  waiting  : [Sender<String>] = []
 end
 
 serving Inbox do
-  foul slot post(message: String) -> Void do
-    new.messages = [message | @messages]
-    from.reply(new.messages.count)
-    return new
+  slot next -> Reply<String> do
+    match @messages do
+      [first | rest] => do
+        new.messages = rest
+        Answer(first)
+      end
+      [] => do
+        new.waiting = @waiting.push(from)
+        Deferred
+      end
+    end
   end
 end
 ```
 
 ```
-example.kex:8:5: [KEXET-0402]: Error, `from` is not available in a cast: no caller is waiting for a reply
-  |
-8 |     from.reply(new.messages.count)
-  |     ^^^^
+example.kex:14:37: [KEXET-0402]: Error, `from` is gone: a slot declared `-> Reply<T>` has `sender`, the sender waiting for its answer
+   |
+14 |         new.waiting = @waiting.push(from)
+   |                                     ^^^^
 ```
 
 ## Fixing it
 
-If `post` should answer with the new count, make it a call. It returns
-`Reply<Integer>`, and the reply goes in the result:
+Write `sender` instead:
 
 ```kex
 record Inbox do
-  messages : [String] = []
+  messages : [String]         = []
+  waiting  : [Sender<String>] = []
 end
 
 serving Inbox do
-  slot post(message: String) -> Reply<Integer> do
-    new.messages = [message | @messages]
-    return { new, reply: new.messages.count }
+  slot next -> Reply<String> do
+    match @messages do
+      [first | rest] => do
+        new.messages = rest
+        Answer(first)
+      end
+      [] => do
+        new.waiting = @waiting.push(sender)
+        Deferred
+      end
+    end
   end
 end
 ```
 
-If no one needs the count, keep the cast and delete the `from.reply` line.
+`sender` exists only in a slot declared `-> Reply<T>`. In any other slot
+nobody can be answered later, and the slot's value is its answer; see
+[KEXET-0539](../KEXET-0539/).

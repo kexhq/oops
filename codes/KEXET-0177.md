@@ -12,7 +12,9 @@ record Inbox do
 end
 
 serving Inbox do
-  slot post(message: String) -> Void = New { messages: [message | @messages] }
+  slot post(message: String) -> Void do
+    new.messages = [message | @messages]
+  end
 end
 
 main do
@@ -22,17 +24,17 @@ end
 ```
 
 ```
-example.kex:10:29: [KEXET-0177]: Error, `Process.spawn(Inbox)` passes the type, not a value; spawn a server with its initial state: `Process.spawn(Inbox {})`
+example.kex:12:29: [KEXET-0177]: Error, `Process.spawn(Inbox)` passes the type, not a value; spawn a server with its initial state: `Process.spawn(Inbox {})`
    |
-10 |   let inbox = Process.spawn(Inbox)
+12 |   let inbox = Process.spawn(Inbox)
    |                             ^^^^^
-example.kex:11:3: [KEXET-0491]: Error, `post` expects argument 1 to be Inbox, but got Server<Type<Inbox>>
+example.kex:13:3: [KEXET-0491]: Error, `post` expects argument 1 to be Inbox, but got Server<Type<Inbox>>
 
 post : Inbox -> String -> Void
 
-post : Server<Inbox> -> String -> Void
+post : Server<Inbox> -> String -> Result<Void, MessageError>
    |
-11 |   inbox.post("hello")
+13 |   inbox.post("hello")
    |   ^^^^^ this has type Server<Type<Inbox>>
 ```
 
@@ -49,7 +51,9 @@ record Inbox do
 end
 
 serving Inbox do
-  slot post(message: String) -> Void = New { messages: [message | @messages] }
+  slot post(message: String) -> Void do
+    new.messages = [message | @messages]
+  end
 end
 
 main do

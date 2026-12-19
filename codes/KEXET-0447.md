@@ -2,39 +2,41 @@
 title: KEXET-0447
 ---
 
-`after timeout:` waits a number of milliseconds, written as a plain
-`Integer`. `5.second` is a `Measure<Quantity.Time>`, a span of time with its
-unit attached, so `receive` cannot use it as it is.
+`after timeout:` waits for a `Duration`, such as `5.second`, or a whole
+number of milliseconds. `waits.get("job")` is an `Integer?`, because the
+map may have no entry for `"job"`, and `receive` cannot wait for a time
+that might not be there.
 
 ```kex
-foul waitForJob() do
+foul waitForJob(waits: Map<String, Integer>) do
   receive do
     job: String => IO.printLine("got ${job}")
-  after timeout: 5.second
-    IO.printLine("no job in 5 seconds")
+  after timeout: waits.get("job")
+    IO.printLine("no job in time")
   end
 end
 ```
 
 ```
-example.kex:4:26: [KEXET-0447]: Error, `after timeout:` takes milliseconds, an Integer, but got Measure<Quantity.Time>
+example.kex:4:27: [KEXET-0447]: Error, `after timeout:` takes a Duration or Integer milliseconds, but got Integer?
   |
-4 |   after timeout: 5.second
-  |                  ^^^^^^^^
+4 |   after timeout: waits.get("job")
+  |                  ^^^^^^^^^^^^^^^^
 ```
 
 ## Fixing it
 
-Turn the span into whole milliseconds:
+Say how long to wait when the map has no entry. `.or` gives a plain
+`Integer`:
 
 ```kex
-foul waitForJob() do
+foul waitForJob(waits: Map<String, Integer>) do
   receive do
     job: String => IO.printLine("got ${job}")
-  after timeout: 5.second.wholeMilliseconds
-    IO.printLine("no job in 5 seconds")
+  after timeout: waits.get("job").or(5000)
+    IO.printLine("no job in time")
   end
 end
 ```
 
-Or write the number itself, `after timeout: 5000`.
+A span with its unit is accepted as it is: `after timeout: 5.second`.
