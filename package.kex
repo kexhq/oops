@@ -8,7 +8,7 @@ package "oops" do
   description("Kex's error and warning registry, as the site at oops.kex.run")
   kex(">= 0.4.0-rc.4")
   license("MIT")
-  entrypoint("src/main.kex")
+  target("oops", entrypoint: "src/main.kex", default: true)
 
   tey("markdown", git: "https://github.com/kexhq/markdown", tag: "~> 0.1")
 
