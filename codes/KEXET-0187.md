@@ -23,7 +23,7 @@ end
 ```
 
 ```
-example.kex:6:3: [KEXET-0187]: Error, `shout` is declared here but never defined: give it a body, `let shout(...) = ...`
+example.kex:6:3: [KEXET-0187]: Error, `shout` is declared in this `make` block but never defined: give it a body in the block, `let shout(...) = ...`
   |
 6 |   shout :> String -> String
   |   ^^^^^^^^^^^^^^^^^^^^^^^^^
