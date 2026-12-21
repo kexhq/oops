@@ -6,7 +6,7 @@
 package "oops" do
   version("0.1.0")
   description("Kex's error and warning registry, as the site at oops.kex.run")
-  kex(">= 0.4.0-rc.4")
+  kex(">= 0.4.0-rc.6")
   license("MIT")
   target("oops", entrypoint: "src/main.kex", default: true)
 
