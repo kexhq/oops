@@ -68,13 +68,13 @@ module Oops.Site do
     put(FS.Path.join(paths.out, "404.html"), notFoundPage()).try
     put(FS.Path.join(paths.out, "CNAME"), "oops.kex.run\n").try
     put(FS.Path.join(paths.out, "registry.json"), registry.source).try
-    explained.each do |entry, source|
+    Algebra.traverse(explained) do |entry, source|
       let dir = FS.Path.join(paths.out, entry.code)
       FS.Directory.create(dir).mapError(~describe).try
       let html = source.empty? then "" else Oops.Output.colour(Markdown.toHtml(source))
       put(FS.Path.join(dir, "index.html"), codePage(entry, html)).try
-      put(FS.Path.join(paths.out, "${entry.code}.md"), Oops.Text.codePage(entry, source)).try
-    end
+      put(FS.Path.join(paths.out, "${entry.code}.md"), Oops.Text.codePage(entry, source))
+    end.try
     put(FS.Path.join(paths.out, "llms.txt"), Oops.Text.index(registry)).try
     put(FS.Path.join(paths.out, "llms-full.txt"), Oops.Text.full(registry, explained)).try
     put(FS.Path.join(paths.out, "sitemap.xml"), sitemap(registry.entries)).try
@@ -90,13 +90,13 @@ module Oops.Site do
 
   foul copyAssets(paths: Paths) -> Result<Void, String> do
     let names = FS.Directory.files(paths.assets).mapError(~describe).try
-    names.each do |name|
+    Algebra.traverse(names) do |name|
       let from = FS.Path.join(paths.assets, name)
       let to = name == "icon.png" then FS.Path.join(paths.out, name)
         else FS.Path.join(FS.Path.join(paths.out, "assets"), name)
       let bytes = FS.File.readBytes(from).mapError(~describe).try
-      FS.File.writeBytes(to, bytes).mapError(~describe).try
-    end
+      FS.File.writeBytes(to, bytes).mapError(~describe)
+    end.try
     return Ok(())
   end
 
