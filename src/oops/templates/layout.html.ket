@@ -44,11 +44,10 @@ params: [head: Head, root: String, content: String]
   <body>
     <header class="top">
       <div class="wrap top-inner">
-        <a class="brand" href="<%== root %>index.html">kex</a>
-        <span class="brand-sub">oops</span>
+        <a class="brand" href="https://www.kex.run">kex</a>
+        <a class="brand-sub" href="<%== root %>index.html">oops</a>
         <span class="spacer"></span>
         <a class="back" href="https://docs.kex.run">docs ↗</a>
-        <a class="back" href="https://www.kex.run">kex.run ↗</a>
       </div>
     </header>
     <div class="wrap">
