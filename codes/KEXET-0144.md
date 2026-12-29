@@ -21,12 +21,13 @@ example.kex:2:66: [KEXET-0144]: Error, `.try` can fail, and this block returns I
 
 ## Fixing it
 
-Let `parse` return a Result, so the failure has somewhere to go:
+Let `parse` return a Result, so the failure has somewhere to go, and wrap
+the success in `Ok`:
 
 ```kex
 let cents(prices: [String]) do
   let parse(price: String) -> Integer or! NumberParseError<Integer> do
-    Integer.parse(price).try * 100
+    Ok(Integer.parse(price).try * 100)
   end
   prices.map(parse)
 end

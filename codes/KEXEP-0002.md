@@ -13,7 +13,7 @@ let double(n) = n * 2
 ```
 
 ```
-example.kex:1:1: [KEXEP-0002]: Error, ':>' (implicit-This signature) is only valid inside 'make T do ... end'. Use ':' at top level instead
+example.kex:1:1: [KEXEP-0002]: Error, `:>` leaves out the receiver's type, and only a `make` or `trait` block says which type that is. Use `:` here, and write every parameter
   |
 1 | double :> Integer -> Integer
   | ^^^^^^
