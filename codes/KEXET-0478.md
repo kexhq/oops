@@ -17,10 +17,10 @@ end
 ```
 
 ```
-example.kex:7:32: [KEXET-0478]: Error, `name` is a field of User, but the receiver is User?. The value may be None. Map over the optional first: `.map { |v| v.name }`
+example.kex:7:28: [KEXET-0478]: Error, `name` is a field of User, but the receiver is User?. The value may be None. Map over the optional first: `.map { |v| v.name }`
   |
 7 |   IO.printLine(users.first.name)
-  |                ^^^^^^^^^^^^^^^^
+  |                            ^^^^
 ```
 
 ## Fixing it
